@@ -68,6 +68,8 @@ if uploaded_file is not None:
                 ocorrencia_final = "CURSO"
             elif "CASAMENTO" in bloco_texto:
                 ocorrencia_final = "CASAMENTO"
+            elif "CERTIDAO OBITO" in bloco_texto or "CERTIDÃO ÓBITO" in bloco_texto or "OBITO" in bloco_texto or "ÓBITO" in bloco_texto:
+                ocorrencia_final = "CERTIDAO OBITO"
             elif "EXAME" in bloco_texto or "PERIODICO" in bloco_texto or "PERIÓDICO" in bloco_texto:
                 # RETORNADO CIRURGICAMENTE: Exame Periódico voltou a ser evento que limpa horas
                 ocorrencia_final = "EXAME PERIODICO"
