@@ -31,7 +31,8 @@ apps = [
     ("📄 Unificador De PDF", "Agrupamento ágil de PDF.", "pages/Unificador_De_PDF.py", "Unir PDF"),
     ("🔄 Conversor De PDF", "Converter PDF em Excel.", "pages/Conversor_De_Registros_De_Ponto.py", "Converter"),
     ("📅 Folgas Trabalhadas", "Analise De Folgas Trabalhadas.", "pages/Folgas_Trabalhadas.py", "Analisar"),
-    ("📈 Resumo Do Acumulado", "Compare Resumo Mensalmente.", "pages/Comparativo_Mensal.py", "Resumo Do Acumulado")
+    ("📈 Resumo Do Acumulado", "Compare Resumo Mensalmente.", "pages/Comparativo_Mensal.py", "Resumo Do Acumulado"),
+    ("📊 Resumo BI", "Painel gerencial de indicadores.", "pages/Resumo_BI.py", "Abrir Resumo BI")
 ]
 
 cols = st.columns(3)
