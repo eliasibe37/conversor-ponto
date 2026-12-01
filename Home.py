@@ -32,7 +32,8 @@ apps = [
     ("🔄 Conversor De PDF", "Converter PDF em Excel.", "pages/Conversor_De_Registros_De_Ponto.py", "Converter"),
     ("📅 Folgas Trabalhadas", "Analise De Folgas Trabalhadas.", "pages/Folgas_Trabalhadas.py", "Analisar"),
     ("📈 Resumo Do Acumulado", "Compare Resumo Mensalmente.", "pages/Comparativo_Mensal.py", "Resumo Do Acumulado"),
-    ("📊 Análise Financeira", "Painel gerencial de indicadores.", "pages/Análise_Financeira.py", "Abrir Resumo BI")
+    ("📊 Análise Financeira", "Painel gerencial de indicadores.", "pages/Análise_Financeira.py", "Abrir Análise Financeira")
+]
 
 cols = st.columns(3)
 for i, app in enumerate(apps):
