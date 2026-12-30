@@ -1,43 +1,110 @@
 import streamlit as st
 
-st.set_page_config(page_title="Portal de Operações", layout="wide")
+st.set_page_config(page_title="Portal de Operações", layout="wide", page_icon="🚌")
 
-# CSS focado em "UI Corporativa"
+# ===== Estilo moderno =====
 st.markdown("""
     <style>
-        .card { 
-            background: #ffffff; 
-            border: 1px solid #e2e8f0; 
-            border-top: 6px solid #00c4b4; /* Cor da empresa */
-            border-radius: 8px; 
-            padding: 24px; 
-            height: 180px; 
-            text-align: center; 
-            transition: transform 0.2s;
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
+
+        .stApp {
+            background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 45%, #f8fafc 100%);
         }
-        .card:hover { transform: translateY(-5px); border-top: 6px solid #008f83; }
-        .card h3 { color: #1e293b; font-size: 1.1rem; margin-bottom: 8px; }
-        .card p { color: #64748b; font-size: 0.8rem; margin-bottom: 20px; }
-        .stButton button { background-color: #00c4b4 !important; color: white !important; width: 100%; border-radius: 4px !important; }
+
+        /* Cabeçalho */
+        .hero {
+            background: linear-gradient(120deg, #0f766e 0%, #00c4b4 55%, #2dd4bf 100%);
+            border-radius: 20px;
+            padding: 36px 40px;
+            color: white;
+            margin-bottom: 28px;
+            box-shadow: 0 18px 40px rgba(0, 196, 180, 0.28);
+        }
+        .hero h1 { margin: 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
+        .hero p  { margin: 8px 0 0 0; font-size: 1rem; opacity: 0.92; }
+
+        /* Cartões */
+        .card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            border-radius: 16px;
+            padding: 26px 22px 18px 22px;
+            height: 190px;
+            text-align: center;
+            transition: all 0.25s ease;
+            box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+        }
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 16px 32px rgba(0, 196, 180, 0.22);
+            border-color: #00c4b4;
+        }
+        .card .icone { font-size: 2rem; margin-bottom: 10px; }
+        .card h3 { color: #0f172a; font-size: 1.08rem; font-weight: 700; margin: 0 0 6px 0; }
+        .card p  { color: #64748b; font-size: 0.85rem; margin: 0; line-height: 1.45; }
+
+        /* Botões */
+        .stButton button {
+            background: linear-gradient(120deg, #00c4b4, #0d9488) !important;
+            color: white !important;
+            width: 100%;
+            border: none !important;
+            border-radius: 10px !important;
+            padding: 10px 0 !important;
+            font-weight: 600 !important;
+            transition: all 0.2s ease;
+            box-shadow: 0 6px 14px rgba(0, 196, 180, 0.30);
+        }
+        .stButton button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 196, 180, 0.40);
+        }
+
+        /* Rodapé */
+        .rodape {
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.8rem;
+            margin-top: 34px;
+        }
     </style>
 """, unsafe_allow_html=True)
 
-st.title("Portal de Operações")
-st.markdown("---")
+# ===== Cabeçalho =====
+st.markdown("""
+    <div class="hero">
+        <h1>🚌 Portal de Operações</h1>
+        <p>Utilitários da equipe de Planejamento · Parvi Transportes</p>
+    </div>
+""", unsafe_allow_html=True)
 
+# ===== Ferramentas =====
 apps = [
-    ("⚙️ Sem Movimento", "Controle de dias em aberto.", "pages/Sem_Movimento.py", "Gerar dias Sem Movimento"),
-    ("📋 Listagem de Movimentos", "Tratamento de arquivos TXT de ponto.", "pages/Listagem_De_Movimentos.py", "Listar Frequência"),
-    ("📄 Unificador De PDF", "Agrupamento ágil de PDF.", "pages/Unificador_De_PDF.py", "Unir PDF"),
-    ("🔄 Conversor De PDF", "Converter PDF em Excel.", "pages/Conversor_De_Registros_De_Ponto.py", "Converter"),
-    ("📅 Folgas Trabalhadas", "Analise De Folgas Trabalhadas.", "pages/Folgas_Trabalhadas.py", "Analisar"),
-    ("📈 Resumo Do Acumulado", "Compare Resumo Mensalmente.", "pages/Comparativo_Mensal.py", "Resumo Do Acumulado"),
-    ("📊 Análise Financeira", "Painel gerencial de indicadores.", "pages/Análise_Financeira.py", "Abrir Análise Financeira")
+    ("⚙️", "Sem Movimento", "Controle de dias em aberto.", "pages/Sem_Movimento.py", "Gerar dias Sem Movimento"),
+    ("📋", "Listagem de Movimentos", "Tratamento de arquivos TXT de ponto.", "pages/Listagem_De_Movimentos.py", "Listar Frequência"),
+    ("📄", "Unificador De PDF", "Agrupamento ágil de PDF.", "pages/Unificador_De_PDF.py", "Unir PDF"),
+    ("🔄", "Conversor De PDF", "Converter PDF em Excel.", "pages/Conversor_De_Registros_De_Ponto.py", "Converter"),
+    ("📅", "Folgas Trabalhadas", "Análise de folgas trabalhadas.", "pages/Folgas_Trabalhadas.py", "Analisar"),
+    ("📈", "Resumo Do Acumulado", "Compare o resumo mensalmente.", "pages/Comparativo_Mensal.py", "Resumo Do Acumulado"),
+    ("📊", "Análise Financeira", "Painel gerencial de indicadores.", "pages/Análise_Financeira.py", "Abrir Análise Financeira"),
 ]
 
 cols = st.columns(3)
 for i, app in enumerate(apps):
     with cols[i % 3]:
-        st.markdown(f'<div class="card"><h3>{app[0]}</h3><p>{app[1]}</p>', unsafe_allow_html=True)
-        if st.button(app[3], key=f"btn_{i}"):
-            st.switch_page(app[2])
+        st.markdown(
+            f'<div class="card"><div class="icone">{app[0]}</div>'
+            f'<h3>{app[1]}</h3><p>{app[2]}</p></div>',
+            unsafe_allow_html=True,
+        )
+        if st.button(app[4], key=f"btn_{i}"):
+            st.switch_page(app[3])
+        st.write("")
+
+st.markdown(
+    '<div class="rodape">Portal de Operações · Planejamento Parvi Transportes</div>',
+    unsafe_allow_html=True,
+)
