@@ -15,15 +15,30 @@ st.markdown("""
 
         /* Cabeçalho */
         .hero {
-            background: linear-gradient(120deg, #0f766e 0%, #00c4b4 55%, #2dd4bf 100%);
+            background:
+                linear-gradient(100deg, rgba(15,118,110,0.94) 0%, rgba(0,196,180,0.82) 52%, rgba(45,212,191,0.35) 100%),
+                url('https://parvitransportes.com.br/wp-content/uploads/2024/08/3-onibus-1024x512.jpg');
+            background-size: cover;
+            background-position: center right;
             border-radius: 20px;
             padding: 36px 40px;
             color: white;
             margin-bottom: 28px;
             box-shadow: 0 18px 40px rgba(0, 196, 180, 0.28);
+            display: flex;
+            align-items: center;
+            gap: 22px;
         }
+        .hero .logo {
+            background: white;
+            border-radius: 14px;
+            padding: 12px 16px;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
+            flex-shrink: 0;
+        }
+        .hero .logo img { height: 52px; display: block; }
         .hero h1 { margin: 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
-        .hero p  { margin: 8px 0 0 0; font-size: 1rem; opacity: 0.92; }
+        .hero p  { margin: 8px 0 0 0; font-size: 1rem; opacity: 0.95; }
 
         /* Cartões */
         .card {
@@ -81,8 +96,13 @@ st.markdown("""
 # ===== Cabeçalho =====
 st.markdown("""
     <div class="hero">
-        <h1>🚌 Portal de Operações</h1>
-        <p>Utilitários da equipe de Planejamento · Parvi Transportes</p>
+        <div class="logo">
+            <img src="https://parvi.inconnectsign.com.br/wp-content/uploads/2025/03/cropped-logo_1x1_colorida_bgtransp-768x220.png" alt="Parvi Transportes">
+        </div>
+        <div>
+            <h1>Portal de Operações</h1>
+            <p>Utilitários da equipe de Planejamento · Parvi Transportes</p>
+        </div>
     </div>
 """, unsafe_allow_html=True)
 
