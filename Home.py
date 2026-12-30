@@ -10,7 +10,12 @@ st.markdown("""
         html, body, [class*="css"] { font-family: 'Inter', sans-serif; }
 
         .stApp {
-            background: linear-gradient(135deg, #f0fdfa 0%, #ecfeff 45%, #f8fafc 100%);
+            background:
+                radial-gradient(900px 500px at 85% -10%, rgba(45, 212, 191, 0.35), transparent 60%),
+                radial-gradient(800px 480px at -10% 30%, rgba(0, 196, 180, 0.22), transparent 60%),
+                radial-gradient(700px 420px at 50% 115%, rgba(15, 118, 110, 0.18), transparent 60%),
+                linear-gradient(135deg, #f0fdfa 0%, #ecfeff 45%, #f8fafc 100%);
+            background-attachment: fixed;
         }
 
         /* Cabeçalho */
