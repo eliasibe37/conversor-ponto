@@ -47,14 +47,19 @@ st.markdown("""
         .card p  { color: #64748b; font-size: 0.85rem; margin: 0; line-height: 1.45; }
 
         /* Botões */
+        .stButton { width: 100%; }
         .stButton button {
             background: linear-gradient(120deg, #00c4b4, #0d9488) !important;
             color: white !important;
-            width: 100%;
+            width: 100% !important;
+            min-height: 48px;
             border: none !important;
             border-radius: 10px !important;
-            padding: 10px 0 !important;
+            padding: 12px 16px !important;
             font-weight: 600 !important;
+            font-size: 0.95rem !important;
+            white-space: normal !important;
+            line-height: 1.3 !important;
             transition: all 0.2s ease;
             box-shadow: 0 6px 14px rgba(0, 196, 180, 0.30);
         }
