@@ -41,7 +41,7 @@ st.markdown("""
             box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18);
             flex-shrink: 0;
         }
-        .hero .logo img { height: 52px; display: block; }
+        .hero .logo img { height: 52px; width: auto; display: block; }
         .hero h1 { margin: 0; font-size: 2.1rem; font-weight: 800; letter-spacing: -0.5px; }
         .hero p  { margin: 8px 0 0 0; font-size: 1rem; opacity: 0.95; }
 
@@ -67,8 +67,8 @@ st.markdown("""
         .card p  { color: #64748b; font-size: 0.85rem; margin: 0; line-height: 1.45; }
 
         /* Botões */
-        .stButton { width: 100%; }
-        .stButton button {
+        div[data-testid="stButton"] { width: 100% !important; }
+        div[data-testid="stButton"] > button {
             background: linear-gradient(120deg, #00c4b4, #0d9488) !important;
             color: white !important;
             width: 100% !important;
@@ -83,7 +83,11 @@ st.markdown("""
             transition: all 0.2s ease;
             box-shadow: 0 6px 14px rgba(0, 196, 180, 0.30);
         }
-        .stButton button:hover {
+        div[data-testid="stButton"] > button p {
+            white-space: normal !important;
+            margin: 0 !important;
+        }
+        div[data-testid="stButton"] > button:hover {
             transform: translateY(-2px);
             box-shadow: 0 10px 20px rgba(0, 196, 180, 0.40);
         }
@@ -102,7 +106,7 @@ st.markdown("""
 st.markdown("""
     <div class="hero">
         <div class="logo">
-            <img src="https://parvi.inconnectsign.com.br/wp-content/uploads/2025/03/cropped-logo_1x1_colorida_bgtransp-768x220.png" alt="Parvi Transportes">
+            <img src="https://lcdiesel.com.br/img/clients/client-parvi.png" alt="Parvi Transportes">
         </div>
         <div>
             <h1>Portal de Operações</h1>
