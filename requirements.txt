@@ -1,1 +1,7 @@
-teste
+streamlit
+pandas
+pdfplumber
+openpyxl
+xlsxwriter
+pypdf
+plotly
